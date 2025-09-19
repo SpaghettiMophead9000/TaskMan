@@ -1,0 +1,67 @@
+@page "/managetasks"
+@using TaskMan.Shared.Models
+
+<h3>Task Manager</h3>
+
+<button class="btn btn-primary mb-3" @onclick="NewTask">New Task</button>
+
+@if (_isLoading)
+{
+<p><em>Loading tasks...</em></p>
+}
+else
+{
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Due Date</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var t in _tasks)
+    {
+    <tr>
+        <td>@t.Id</td>
+        <td>@t.Title</td>
+        <td>@t.Status</td>
+        <td>@t.DueDate.ToShortDateString()</td>
+        <td>
+            <button class="btn btn-sm btn-warning" @onclick="() => EditTask(t)">Edit</button>
+            <button class="btn btn-sm btn-danger" @onclick="() => DeleteTask(t.Id)">Delete</button>
+        </td>
+    </tr>
+    }
+    </tbody>
+</table>
+}
+
+@if (_editing)
+{
+<EditForm Model="_editModel" OnValidSubmit="SaveTask">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <div class="mb-2">
+        <label>Title</label>
+        <InputText class="form-control" @bind-Value="_editModel.Title" />
+    </div>
+    <div class="mb-2">
+        <label>Status</label>
+        <InputSelect class="form-select" @bind-Value="_editModel.Status">
+            @foreach (var s in Enum.GetValues<Status>())
+            {
+            <option value="@s">@s</option>
+            }
+        </InputSelect>
+    </div>
+    <div class="mb-2">
+        <label>Due Date</label>
+        <InputDate class="form-control" @bind-Value="_editModel.DueDate" />
+    </div>
+    <button class="btn btn-success" type="submit">Save</button>
+    <button class="btn btn-secondary" type="button" @onclick="CancelEdit">Cancel</button>
+</EditForm>
+}

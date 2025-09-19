@@ -1,0 +1,61 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Auto-generated files
+Generated/
+Generated*/ 
+Client/wwwroot/css/
+Client/wwwroot/js/
+Client/wwwroot/dist/
+Client/wwwroot/_framework/
+
+# Publish artifacts
+publish/
+*.Publish.xml
+*.pubxml
+*.pubxml.user
+
+# NuGet
+*.nupkg
+*.snupkg
+*.nuspec
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Coverage
+*.coverage
+*.coveragexml
+coverage*
+
+# Test results
+*.trx
+TestResults/
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# Tye
+.tye/
+
+# Azure
+*.azurePubxml
